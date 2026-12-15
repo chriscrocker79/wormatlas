@@ -58,3 +58,6 @@ rel-064,MCL,part_of,MC,1,CePhaFIG12,"Member cell of the MC cell-group (MC cell-g
 rel-065,MCR,part_of,MC,1,CePhaFIG12,"Member cell of the MC cell-group (MC cell-group creation, Nov 2026)"
 rel-066,I1L,part_of,I1,1,CePhaFIG12,"Member cell of the I1 cell-group (I1 cell-group creation, Nov 2026)"
 rel-067,I1R,part_of,I1,1,CePhaFIG12,"Member cell of the I1 cell-group (I1 cell-group creation, Nov 2026)"
+rel-068,g1AL,part_of,g1,1,CePhaFIG13,"Member cell of the g1 cell-group (g1 cell-group creation, Dec 2026)"
+rel-069,g1AR,part_of,g1,1,CePhaFIG13,"Member cell of the g1 cell-group (g1 cell-group creation, Dec 2026)"
+rel-070,g1P,part_of,g1,1,CePhaFIG13,"Member cell of the g1 cell-group (g1 cell-group creation, Dec 2026)"
