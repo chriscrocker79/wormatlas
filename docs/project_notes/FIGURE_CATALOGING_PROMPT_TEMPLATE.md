@@ -21,6 +21,7 @@ teammate's source material and the figure image where marked. One figure per cha
 - Teammate name is a placeholder again, not hard-coded.
 - Added 2026-10-27: region and landmark labels are not entities (no placeholder, no row); style-reference list now includes CePhaFIG8.
 - Added 2026-12-14: pseudocoloured micrographs are composites (is_composite 1); style-reference list now runs to CePhaFIG14.
+- Added 2026-12-15: style-reference list now runs to CePhaFIG15; the export file names now match the files in Project Knowledge (Figures.csv, Entities.csv).
 
 **Maintenance rule:** when a decision changes how figures are catalogued (new media_type,
 new capture_technique, changed field rules, new crosswalk version), update this template in the
@@ -34,7 +35,7 @@ same pass so it never lags the decisions it depends on. Keep ONE copy: repo
 
 Drafting figure metadata for the WormAtlas Figures tab ([chapter/section] — e.g. Alimentary — Rectum and Anus).
 
-This project uses a Claude Project with docs/project_notes/ as authoritative knowledge — check these BEFORE proceeding with anything, and flag any conflict rather than silently working around it: decisions.md, conventions.md, key_facts.md, GLOSSARY.md, bugs.md, ACCESSIBILITY_CHECKLIST.md, the Figures tab export CSV ("...wormbase url checked - Figures.csv"), the INSTRUCTIONS export CSV, the Entities tab export CSV ("...wormbase url checked - Entities.csv"), and the figure crosswalk WormAtlas_figure_crosswalk_v1.1 (Master List). If any of these is missing or looks stale (for example a Figures export with image_type / microscopy_technique columns, or a crosswalk older than v1.1), say so BEFORE drafting.
+This project uses a Claude Project with docs/project_notes/ as authoritative knowledge — check these BEFORE proceeding with anything, and flag any conflict rather than silently working around it: decisions.md, conventions.md, key_facts.md, GLOSSARY.md, bugs.md, ACCESSIBILITY_CHECKLIST.md, the Figures tab export CSV (Figures.csv), the INSTRUCTIONS export CSV, the Entities tab export CSV (Entities.csv), and the figure crosswalk WormAtlas_figure_crosswalk_v1.1 (Master List). If any of these is missing or looks stale (for example a Figures export with image_type / microscopy_technique columns, or a crosswalk older than v1.1), say so BEFORE drafting.
 
 Source material for this figure was prepared by a teammate ([TEAMMATE NAME]), not the team lead directly: their plain-language description of the figure, the official figure legend, supporting text from the chapter, and possibly some example ai_answerable_questions if they drafted. I'll paste all of this in below.
 
@@ -44,7 +45,7 @@ FIGURE ID & NAMING (crosswalk v1.1):
 - Figure IDs appearing in the teammate's description, the legend, and the chapter text are almost certainly OLD-format (as on the live site, e.g. "PhaFIG 3E-G"). Treat every figure reference in the pasted material as old-format, translate it through the v1.1 crosswalk, and flag any you cannot resolve. Never copy an old-format ID (no Ce prefix) into the data, and never rely on an ID from memory.
 - If the old figure was split into several new figures, the old panel letters may be re-lettered (A, B, C… per new figure). State the old-to-new panel mapping explicitly in your reply.
 
-STYLE REFERENCES: use the figures already catalogued in the Figures tab (CeIntFIG1–3, CePhaFIG1–14, CeRectFIG1–2, CeAlimFIG1, CeIntroFIG1) as style and level-of-detail references. Do not rely on the older entities_export.csv anywhere.
+STYLE REFERENCES: use the figures already catalogued in the Figures tab (CeIntFIG1–3, CePhaFIG1–15, CeRectFIG1–2, CeAlimFIG1, CeIntroFIG1) as style and level-of-detail references. Do not rely on the older entities_export.csv anywhere.
 
 OUTPUT FORMAT: draft the rows for the 27-column Figures tab, in exactly this column order:
 figure_id, panel, entity_id, visibility, description_in_figure, media_type, capture_technique, is_composite, magnification, view_orientation, source_reference, specimen_stage, specimen_sex, strain, image_source, scale_bar, media_file, media_format, duration_seconds, poster_image, caption_file, transcript, text_alternative, autoplay, loops, ai_summary, ai_answerable_questions
@@ -73,7 +74,7 @@ ai_answerable_questions:
 - [TEAMMATE NAME] may have drafted some — use these as a starting point/style reference rather than discarding them, but check they meet the minimum count and full-question format, and flag anything off-target or duplicative.
 
 ENTITY resolution:
-- Before treating any entity as missing, check the actual Entities tab export (the "…wormbase url checked - Entities.csv" file) rather than assuming. Confirm you are reading the Ce-prefixed version, not the older entities_export.csv.
+- Before treating any entity as missing, check the actual Entities tab export (Entities.csv) rather than assuming. Confirm you are reading the Ce-prefixed version, not the older entities_export.csv.
 - Type A (name genuinely unknown, no established identifier) → PENDING-[descriptive-name]. FIRST check key_facts.md → Known Data Gaps (the running PENDING- set) and reuse an existing placeholder where one fits; if a new name is close to an existing one (e.g. lumen vs pharyngeal-lumen), flag it as a question instead of silently adding a near-duplicate.
 - Type B (known name, row simply missing) → use the real entity_id directly and log it as a gap. Never write a suffix such as "(Type B)" into an entity_id.
 - Never use N/A as entity_id for a structure that is visible in the panel; use a Type A or Type B value so the structure stays findable by RAG.
