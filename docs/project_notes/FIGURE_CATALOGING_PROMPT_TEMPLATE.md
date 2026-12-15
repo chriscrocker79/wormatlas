@@ -20,6 +20,7 @@ teammate's source material and the figure image where marked. One figure per cha
   new panel letters and say so.
 - Teammate name is a placeholder again, not hard-coded.
 - Added 2026-10-27: region and landmark labels are not entities (no placeholder, no row); style-reference list now includes CePhaFIG8.
+- Added 2026-12-14: pseudocoloured micrographs are composites (is_composite 1); style-reference list now runs to CePhaFIG14.
 
 **Maintenance rule:** when a decision changes how figures are catalogued (new media_type,
 new capture_technique, changed field rules, new crosswalk version), update this template in the
@@ -43,7 +44,7 @@ FIGURE ID & NAMING (crosswalk v1.1):
 - Figure IDs appearing in the teammate's description, the legend, and the chapter text are almost certainly OLD-format (as on the live site, e.g. "PhaFIG 3E-G"). Treat every figure reference in the pasted material as old-format, translate it through the v1.1 crosswalk, and flag any you cannot resolve. Never copy an old-format ID (no Ce prefix) into the data, and never rely on an ID from memory.
 - If the old figure was split into several new figures, the old panel letters may be re-lettered (A, B, C… per new figure). State the old-to-new panel mapping explicitly in your reply.
 
-STYLE REFERENCES: use the figures already catalogued in the Figures tab (CeIntFIG1–3, CePhaFIG1–8, CeRectFIG1–2, CeAlimFIG1, CeIntroFIG1) as style and level-of-detail references. Do not rely on the older entities_export.csv anywhere.
+STYLE REFERENCES: use the figures already catalogued in the Figures tab (CeIntFIG1–3, CePhaFIG1–14, CeRectFIG1–2, CeAlimFIG1, CeIntroFIG1) as style and level-of-detail references. Do not rely on the older entities_export.csv anywhere.
 
 OUTPUT FORMAT: draft the rows for the 27-column Figures tab, in exactly this column order:
 figure_id, panel, entity_id, visibility, description_in_figure, media_type, capture_technique, is_composite, magnification, view_orientation, source_reference, specimen_stage, specimen_sex, strain, image_source, scale_bar, media_file, media_format, duration_seconds, poster_image, caption_file, transcript, text_alternative, autoplay, loops, ai_summary, ai_answerable_questions
@@ -52,7 +53,7 @@ Give them as CSV (or a table I can paste) with the header line, and no helper ro
 FIGURE TYPE — three fields, not one (per decisions.md "Figure Type Axes Split"):
 - media_type (REQUIRED) — what KIND of asset it is. Exactly one of: image | diagram | table | movie | animation | interactive-3d
 - capture_technique — HOW it was imaged, if a microscope was used. Exactly one of: DIC | TEM | SEM | epifluorescent | confocal | AFM — or N/A if it was drawn/built (diagram, animation, most 3D) rather than imaged. These values are foreign-key checked against a lookup table, so spelling must be exact (e.g. epifluorescent, NOT epiflourescent) — do not guess a spelling.
-- is_composite — 1 if the panel overlays channels or stitches multiple images/timepoints together; else 0. This REPLACES the old "merged" value. A composite still records its real underlying technique in capture_technique where one exists; use N/A only when there genuinely isn't a single one.
+- is_composite — 1 if the panel overlays channels, stitches multiple images/timepoints together, or is a micrograph with colour painted over it (pseudocoloured EM or DIC); else 0. This REPLACES the old "merged" value. A composite still records its real underlying technique in capture_technique where one exists; use N/A only when there genuinely isn't a single one. A drawing is 0 however it is coloured.
 - If the source material describes a figure type or imaging technique not in the lists above, STOP and flag it — new types are added to the lookup tables by decision, not invented in a draft.
 
 MULTIMEDIA panels (movie / animation / interactive-3d / table) — special care:
