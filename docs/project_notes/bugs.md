@@ -379,3 +379,22 @@ Solution: Compared the export with the Project Knowledge copy of Relationships.c
 Prevention: When rows are removed from the Relationships tab, leave every other id untouched; gaps in the numbering are normal. Before accepting the tab, diff the export against the previous export (or the Project Knowledge copy) and check that no id appears twice and no retired id has come back.
 Files affected: Relationships tab and exports/Relationships.csv (not tracked in git). No database, no application code.
 Logged by: Chris Crocker
+
+### 2026-12 — Pasted notes entries kept their indentation, and a decisions.md entry was placed inside another entry
+
+- **Symptom:** After the CePhaFIG17 notes were merged and uploaded on 2026-12-16, two problems showed up.
+  1. Lines pasted from the drafted entries started with four spaces: key_facts.md lines 822 to 831 (the CePhaFIG17 bullets) and decisions.md lines 2063 to 2080 (the body of the new Qualified Lumens entry). The new decision heading itself started with one space. In the Markdown preview, four leading spaces turn a line into a sub-bullet or a grey code box, so the `#### Context`, `#### Decision` and `#### Downstream RAG impact` subheadings of the lumen entry did not show as headings.
+  2. In decisions.md, the Qualified Lumens entry sat between the Arcade Cells heading block (Status, Date, Relates to) and the Arcade Context, splitting the Arcade decision in two. The same area held an older fault: the Nerve Ring heading stood alone with no text under it, directly above the Arcade heading, and its body (Status to Logged by) came after the Arcade body.
+- **Cause:**
+  1. The drafted entries file showed each block indented by four spaces so it would display as a block, and the spaces were copied along with the text. The drafting format, not the paste, introduced the indentation.
+  2. The lumen entry was to go after the "Region and Landmark Labels in Figures Are Not Entities" decision. The Arcade entry's "Relates to" line ends with those same words, so that line was taken for the target entry. The Nerve Ring split is older; it most likely happened when the Arcade entry was added (2026-10-30), but this was not confirmed.
+- **Solution:**
+  1. Removed the four leading spaces with `sed` on exact line ranges (key_facts.md 822 to 831, decisions.md 2063 to 2080) and removed the single space before the lumen heading. conventions.md line 537 (the new lumen bullet) was left at four spaces on purpose: it is a sub-bullet, like the bullets around it. Also removed the "(confirm)" marker from the CePhaFIG17 import bullet after the database query matched (21 figures, 79 panel rows, 501 figure_entities, 129 pending). Merged on branch docs/cephafig17-cleanup.
+  2. Reordered the four entries with a one-off script, fix_decisions_order.py (kept on the Desktop, outside the repo). The script moves whole blocks only. It stops without saving if any expected heading is missing or appears more than once, or if the blocks are not in the expected order, and it checks that the result contains exactly the same lines. New order: Nerve Ring (line 2053), Arcade Cells (2079), Region and Landmark Labels (2101), Qualified Lumens (2124), then Species and Taxonomy (2145). Merged on branch docs/decisions-order-fix. decisions.md, key_facts.md, conventions.md and the cataloguing template were then re-uploaded to Project Knowledge from disk.
+- **Prevention:**
+  - Drafted entries are delivered with no leading indentation beyond what the target file uses, so they can be pasted as they are.
+  - After pasting into a notes file, open the Markdown preview in VS Code (Cmd+Shift+V) and check that each new heading shows as a heading and each new bullet sits at the same level as its neighbours.
+  - Before committing, run `grep -n "^    " <file>` and check that no newly pasted line starts with four spaces unless it is meant to be a sub-bullet.
+  - To add a decision "after entry X", find X by its own heading (`grep -n "^### Decision: X" docs/project_notes/decisions.md`), not by a phrase that can also appear in another entry's "Relates to" line, and paste after X's "Logged by" line.
+- **Files affected:** docs/project_notes/key_facts.md and docs/project_notes/decisions.md (both fixed and re-uploaded to Project Knowledge). No database, Sheet or application code.
+- **Logged by:** Chris Crocker
