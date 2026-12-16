@@ -2052,49 +2052,6 @@ organism rule before the first organism record is created means figure_entities
 
 ### Decision: Nerve Ring entity_id Is the Descriptive Hyphenated Form `nerve-ring` — DECIDED
 
-### Decision: Arcade Cells Are Modelled as cell-group Entities — `arcade-cells`, `anterior-arcade`, `posterior-arcade` — DECIDED
-
-- **Status:** DECIDED by Chris Crocker, 2026-10-30. Hall/Schroeder confirmation of the `cell-group` classification still to be recorded. The 3 anterior plus 6 posterior cell count was supplied by Chris Crocker (from Nate Schroeder's material) on 2026-10-30.
-- **Date drafted / decided:** 2026-10-30
-- **Relates to:** Neuron and Multi-Member Cell Classes Are cell-group Entities; Cell-Group Membership via part_of; parent_entity_id Reserved for Single Structural Parent; Aug 2026 Containment Model Affirmed (descriptive hyphenated ids for int-ring-1, intestinal-rectal-valve, rectal-gland); Nerve Ring entity_id Is the Descriptive Hyphenated Form; Region and Landmark Labels in Figures Are Not Entities
-
-### Decision: Qualified Lumens Are Separate Structures; Placeholders Name the Organ — DECIDED
-
-- **Status:** DECIDED by Chris Crocker, 2026-12-16, on David Hall's answer of 2026-12-16 to the lumen email of 2026-12-15. [Confirm sign-off.]
-- **Date drafted / decided:** 2026-12-16
-- **Relates to:** Glossary Entity Backfill Runs in Parallel with Figure Cataloguing; entity_id Construction for Non-Cell Entities — Glossary Anchor Slug; Region and Landmark Labels in Figures Are Not Entities; conventions.md → Figure Metadata Conventions (Type A placeholders)
-
-#### Context
-Figure cataloguing used two lumen placeholders: the generic PENDING-lumen (CeRectFIG1 panel B, from Rectum cataloguing) and PENDING-pharyngeal-lumen (CePhaFIG7 onward, now in six Pharynx figures). Since CePhaFIG7 the notes carried an open question: is PENDING-pharyngeal-lumen a near-duplicate of PENDING-lumen? David Hall answered (2026-12-16): "lumen" alone is a generic term for the inside space of a tubular system, but an identifying adjective, such as "intestinal lumen", makes it a particular class of structure with its own features. Each qualified lumen is a separate anatomical structure.
-
-#### Decision
-1. Each qualified lumen (pharyngeal, intestinal, rectal, excretory canal and any other) is its own entity. On backfill each becomes its own `structure` row with its own WBbt lookup (never shared, never inferred; NULL only if none exists).
-2. Figure placeholders name the organ: PENDING-[organ]-lumen (for example PENDING-pharyngeal-lumen). A bare PENDING-lumen is not used for new rows.
-3. PENDING-pharyngeal-lumen is not a duplicate of PENDING-lumen. It stays as is.
-4. The existing generic PENDING-lumen (one row, CeRectFIG1 panel B) is to be renamed to the qualified placeholder for the lumen that panel shows, once Chris Crocker confirms which lumen it is. Retired placeholder names are not reused.
-5. As with other placeholders, a PENDING- value resolves on backfill to the term's glossary anchor (or a recorded decision), not to a de-hyphenated form of the placeholder.
-
-#### Downstream RAG impact
-A query for "pharyngeal lumen" or "intestinal lumen" will reach a specific record with its own description, instead of a generic lumen record that mixes features of different organs. Figures that show a lumen are linked to the correct organ-specific structure.
-
-- **Logged by:** Claude (drafted 2026-12-16) — decided by Chris Crocker on David Hall's answer; sign-off to confirm.
-
-#### Context
-CePhaFIG9 (legacy PhaFIG 4E-I) labels "Arcade cells" (panel C), "Ant. arcade" and "Post. arcade" (panel D) and "Arcade" (panel E). The Entities tab had no arcade rows. There are nine arcade cells: three anterior (arc ant DL, arc ant DR, arc ant V) and six posterior (arc post D, DL, DR, V, VL, VR). The two rings were first described as "structures"; the figure labels name fixed sets of named cells, so they are modelled as cell-groups.
-
-#### Decision
-1. Nine `cell` entities, entity_id = the cell name exactly as written, with spaces (arc ant DL, arc ant DR, arc ant V, arc post D, arc post DL, arc post DR, arc post V, arc post VL, arc post VR), each with its own WBbt id as supplied by Chris Crocker (see key_facts.md). Spaces are allowed in cell ids (precedent: "Ant DTC", "mu anal").
-2. Three `cell-group` entities with descriptive hyphenated ids (the int-ring-1 / intestinal-rectal-valve pattern, not the nomenclatural class-name form): `anterior-arcade` (3 cells), `posterior-arcade` (6 cells) and `arcade-cells` (the two rings, 9 cells).
-3. Membership is `part_of` (Relationships tab): each cell part_of its ring (rel-030 to rel-038); each ring part_of `arcade-cells` (rel-039, rel-040). Cells are not also linked directly to `arcade-cells` (non-redundant, per the Aug 2026 containment decision).
-4. `parent_entity_id` = `alimentary-system` for all twelve rows (the single structural parent, as for the valve and gland groups).
-5. The three groups carry no wormbase_id yet. Class-level WBbt lookups are owed (never inferred from members).
-6. Figure rows use the real ids. No PENDING- placeholder was introduced for the arcade.
-
-#### Downstream RAG impact
-A query on a single cell resolves to a `cell`, a query on "anterior arcade" or "arcade cells" resolves to a group record, and "what is arc post V part of" and "what contains arc post V" return different, correct answers.
-
-- **Logged by:** Claude (drafted) — decided by Chris Crocker, 2026-10-30; Hall/Schroeder confirmation pending.
-
 - **Status:** DECIDED by Chris Crocker, 2026-10-26. Hall/Schroeder confirmation of the `structure` classification and the id `nerve-ring` received (reported by Chris Crocker, 2026-10-27).
 - **Date drafted / decided:** 2026-10-26
 - **Relates to:** entity_id Construction for Non-Cell Entities — Glossary Anchor Slug; Glossary Entity Backfill Runs in Parallel with Figure Cataloguing; Aug 2026 Containment Model Affirmed (descriptive hyphenated ids for int-ring-1, intestinal-rectal-valve, rectal-gland); Extended Entity Type ENUM
@@ -2119,6 +2076,28 @@ The nerve ring is one of the most-queried structures for the nervous-system-firs
 
 - **Logged by:** Claude (drafted) — decided by Chris Crocker, 2026-10-26; Hall/Schroeder confirmation received 2026-10-27.
 
+### Decision: Arcade Cells Are Modelled as cell-group Entities — `arcade-cells`, `anterior-arcade`, `posterior-arcade` — DECIDED
+
+- **Status:** DECIDED by Chris Crocker, 2026-10-30. Hall/Schroeder confirmation of the `cell-group` classification still to be recorded. The 3 anterior plus 6 posterior cell count was supplied by Chris Crocker (from Nate Schroeder's material) on 2026-10-30.
+- **Date drafted / decided:** 2026-10-30
+- **Relates to:** Neuron and Multi-Member Cell Classes Are cell-group Entities; Cell-Group Membership via part_of; parent_entity_id Reserved for Single Structural Parent; Aug 2026 Containment Model Affirmed (descriptive hyphenated ids for int-ring-1, intestinal-rectal-valve, rectal-gland); Nerve Ring entity_id Is the Descriptive Hyphenated Form; Region and Landmark Labels in Figures Are Not Entities
+
+#### Context
+CePhaFIG9 (legacy PhaFIG 4E-I) labels "Arcade cells" (panel C), "Ant. arcade" and "Post. arcade" (panel D) and "Arcade" (panel E). The Entities tab had no arcade rows. There are nine arcade cells: three anterior (arc ant DL, arc ant DR, arc ant V) and six posterior (arc post D, DL, DR, V, VL, VR). The two rings were first described as "structures"; the figure labels name fixed sets of named cells, so they are modelled as cell-groups.
+
+#### Decision
+1. Nine `cell` entities, entity_id = the cell name exactly as written, with spaces (arc ant DL, arc ant DR, arc ant V, arc post D, arc post DL, arc post DR, arc post V, arc post VL, arc post VR), each with its own WBbt id as supplied by Chris Crocker (see key_facts.md). Spaces are allowed in cell ids (precedent: "Ant DTC", "mu anal").
+2. Three `cell-group` entities with descriptive hyphenated ids (the int-ring-1 / intestinal-rectal-valve pattern, not the nomenclatural class-name form): `anterior-arcade` (3 cells), `posterior-arcade` (6 cells) and `arcade-cells` (the two rings, 9 cells).
+3. Membership is `part_of` (Relationships tab): each cell part_of its ring (rel-030 to rel-038); each ring part_of `arcade-cells` (rel-039, rel-040). Cells are not also linked directly to `arcade-cells` (non-redundant, per the Aug 2026 containment decision).
+4. `parent_entity_id` = `alimentary-system` for all twelve rows (the single structural parent, as for the valve and gland groups).
+5. The three groups carry no wormbase_id yet. Class-level WBbt lookups are owed (never inferred from members).
+6. Figure rows use the real ids. No PENDING- placeholder was introduced for the arcade.
+
+#### Downstream RAG impact
+A query on a single cell resolves to a `cell`, a query on "anterior arcade" or "arcade cells" resolves to a group record, and "what is arc post V part of" and "what contains arc post V" return different, correct answers.
+
+- **Logged by:** Claude (drafted) — decided by Chris Crocker, 2026-10-30; Hall/Schroeder confirmation pending.
+
 ### Decision: Region and Landmark Labels in Figures Are Not Entities — No Row, No PENDING- Placeholder — DECIDED
 
 - **Status:** DECIDED by Chris Crocker, 2026-10-26. Hall/Schroeder confirmation still to be recorded.
@@ -2141,6 +2120,27 @@ conventions.md and the cataloguing template v2.1 say that a structure visible in
 Landmark terms stay searchable through panel text, and the entity index stays limited to things that can have their own description, WBbt id and relationships. It also avoids creating two placeholders that could never resolve to a glossary anchor.
 
 - **Logged by:** Claude (drafted) — decided by Chris Crocker, 2026-10-26; Hall/Schroeder confirmation pending.
+
+### Decision: Qualified Lumens Are Separate Structures; Placeholders Name the Organ — DECIDED
+
+- **Status:** DECIDED by Chris Crocker, 2026-12-16, on David Hall's answer of 2026-12-16 to the lumen email of 2026-12-15. [Confirm sign-off.]
+- **Date drafted / decided:** 2026-12-16
+- **Relates to:** Glossary Entity Backfill Runs in Parallel with Figure Cataloguing; entity_id Construction for Non-Cell Entities — Glossary Anchor Slug; Region and Landmark Labels in Figures Are Not Entities; conventions.md → Figure Metadata Conventions (Type A placeholders)
+
+#### Context
+Figure cataloguing used two lumen placeholders: the generic PENDING-lumen (CeRectFIG1 panel B, from Rectum cataloguing) and PENDING-pharyngeal-lumen (CePhaFIG7 onward, now in six Pharynx figures). Since CePhaFIG7 the notes carried an open question: is PENDING-pharyngeal-lumen a near-duplicate of PENDING-lumen? David Hall answered (2026-12-16): "lumen" alone is a generic term for the inside space of a tubular system, but an identifying adjective, such as "intestinal lumen", makes it a particular class of structure with its own features. Each qualified lumen is a separate anatomical structure.
+
+#### Decision
+1. Each qualified lumen (pharyngeal, intestinal, rectal, excretory canal and any other) is its own entity. On backfill each becomes its own `structure` row with its own WBbt lookup (never shared, never inferred; NULL only if none exists).
+2. Figure placeholders name the organ: PENDING-[organ]-lumen (for example PENDING-pharyngeal-lumen). A bare PENDING-lumen is not used for new rows.
+3. PENDING-pharyngeal-lumen is not a duplicate of PENDING-lumen. It stays as is.
+4. The existing generic PENDING-lumen (one row, CeRectFIG1 panel B) is to be renamed to the qualified placeholder for the lumen that panel shows, once Chris Crocker confirms which lumen it is. Retired placeholder names are not reused.
+5. As with other placeholders, a PENDING- value resolves on backfill to the term's glossary anchor (or a recorded decision), not to a de-hyphenated form of the placeholder.
+
+#### Downstream RAG impact
+A query for "pharyngeal lumen" or "intestinal lumen" will reach a specific record with its own description, instead of a generic lumen record that mixes features of different organs. Figures that show a lumen are linked to the correct organ-specific structure.
+
+- **Logged by:** Claude (drafted 2026-12-16) — decided by Chris Crocker on David Hall's answer; sign-off to confirm.
 
 ### Decision: Species and Taxonomy Use NCBI Taxon IDs — DECIDED
 - C. elegans: NCBITaxon:6239
