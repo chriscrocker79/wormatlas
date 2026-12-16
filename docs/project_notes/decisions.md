@@ -2058,6 +2058,27 @@ organism rule before the first organism record is created means figure_entities
 - **Date drafted / decided:** 2026-10-30
 - **Relates to:** Neuron and Multi-Member Cell Classes Are cell-group Entities; Cell-Group Membership via part_of; parent_entity_id Reserved for Single Structural Parent; Aug 2026 Containment Model Affirmed (descriptive hyphenated ids for int-ring-1, intestinal-rectal-valve, rectal-gland); Nerve Ring entity_id Is the Descriptive Hyphenated Form; Region and Landmark Labels in Figures Are Not Entities
 
+ ### Decision: Qualified Lumens Are Separate Structures; Placeholders Name the Organ — DECIDED
+
+    - **Status:** DECIDED by Chris Crocker, 2026-12-16, on David Hall's answer of 2026-12-16 to the lumen email of 2026-12-15. [Confirm sign-off.]
+    - **Date drafted / decided:** 2026-12-16
+    - **Relates to:** Glossary Entity Backfill Runs in Parallel with Figure Cataloguing; entity_id Construction for Non-Cell Entities — Glossary Anchor Slug; Region and Landmark Labels in Figures Are Not Entities; conventions.md → Figure Metadata Conventions (Type A placeholders)
+
+    #### Context
+    Figure cataloguing used two lumen placeholders: the generic PENDING-lumen (CeRectFIG1 panel B, from Rectum cataloguing) and PENDING-pharyngeal-lumen (CePhaFIG7 onward, now in six Pharynx figures). Since CePhaFIG7 the notes carried an open question: is PENDING-pharyngeal-lumen a near-duplicate of PENDING-lumen? David Hall answered (2026-12-16): "lumen" alone is a generic term for the inside space of a tubular system, but an identifying adjective, such as "intestinal lumen", makes it a particular class of structure with its own features. Each qualified lumen is a separate anatomical structure.
+
+    #### Decision
+    1. Each qualified lumen (pharyngeal, intestinal, rectal, excretory canal and any other) is its own entity. On backfill each becomes its own `structure` row with its own WBbt lookup (never shared, never inferred; NULL only if none exists).
+    2. Figure placeholders name the organ: PENDING-[organ]-lumen (for example PENDING-pharyngeal-lumen). A bare PENDING-lumen is not used for new rows.
+    3. PENDING-pharyngeal-lumen is not a duplicate of PENDING-lumen. It stays as is.
+    4. The existing generic PENDING-lumen (one row, CeRectFIG1 panel B) is to be renamed to the qualified placeholder for the lumen that panel shows, once Chris Crocker confirms which lumen it is. Retired placeholder names are not reused.
+    5. As with other placeholders, a PENDING- value resolves on backfill to the term's glossary anchor (or a recorded decision), not to a de-hyphenated form of the placeholder.
+
+    #### Downstream RAG impact
+    A query for "pharyngeal lumen" or "intestinal lumen" will reach a specific record with its own description, instead of a generic lumen record that mixes features of different organs. Figures that show a lumen are linked to the correct organ-specific structure.
+
+    - **Logged by:** Claude (drafted 2026-12-16) — decided by Chris Crocker on David Hall's answer; sign-off to confirm.
+
 #### Context
 CePhaFIG9 (legacy PhaFIG 4E-I) labels "Arcade cells" (panel C), "Ant. arcade" and "Post. arcade" (panel D) and "Arcade" (panel E). The Entities tab had no arcade rows. There are nine arcade cells: three anterior (arc ant DL, arc ant DR, arc ant V) and six posterior (arc post D, DL, DR, V, VL, VR). The two rings were first described as "structures"; the figure labels name fixed sets of named cells, so they are modelled as cell-groups.
 
