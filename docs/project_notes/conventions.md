@@ -533,7 +533,8 @@ ai_summary for time-based and interactive media must describe change or structur
       not as a naming question.
     - Never write a suffix such as "(Type B)" into an entity_id. The entity_id is the real id only; Type B status is tracked in key_facts.md → Known Data Gaps.
     - "N/A" is never an entity_id when a structure is visible in the panel. Use a PENDING-[descriptive-name] placeholder (Type A) or the real id (Type B) so the structure stays findable by RAG. Example: CePhaFIG6 panel B uses PENDING-blastopore.
-    - Exception: a label that only names a region or landmark of a larger structure (for example the anterior bulb or posterior bulb of the pharynx) is not an entity. It gets no Entities row, no PENDING- placeholder and no figure_entities row; keep the label as text in description_in_figure and ai_summary. If you are unsure whether a label is a landmark or an entity, ask. See decisions.md → Region and Landmark Labels in Figures Are Not Entities.
+    - Exception: a label that only names a region or landmark of a larger structure (for example the anterior bulb or posterior bulb of the pharynx) is not an entity. It gets no Entities row, no PENDING- placeholder and no figure_entities row; keep the label as text in description_in_figure and ai_summary. If you are unsure whether a label is a landmark or an entity, ask. See decisions.md → Region and Landmark Labels in Figures Are Not Entities. 
+    - Lumens: name the organ. A lumen placeholder is PENDING-[organ]-lumen (for example PENDING-pharyngeal-lumen), never a bare PENDING-lumen, because each qualified lumen is a separate structure. See decisions.md → Qualified Lumens Are Separate Structures.
    
 - image_source format: [Photographer/Lab] + [archive reference]
   e.g., "[Hall] N510-R338"
@@ -761,3 +762,5 @@ A single-file prototype may use inline CSS and JavaScript and an external font s
 2026-12-14 — Pseudocoloured micrographs set is_composite = 1 (CePhaFIG14 cataloguing; follows CePhaFIG9 panel E).
 
 2026-11-20 — Added "Interactive Visualisation Conventions" (SVG authoring, no hover-only information, keyboard and table alternatives, motion, tab pattern, prototype versus production) from the Connectome Explorer prototype. See decisions.md → CONNECTOME EXPLORER.
+
+2026-12-16 — Lumen placeholders name the organ (PENDING-[organ]-lumen); David Hall's answer during CePhaFIG17 cataloguing. See decisions.md → Qualified Lumens Are Separate Structures.
